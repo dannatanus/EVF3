@@ -1,0 +1,40 @@
+@model IEnumerable<ComercializadoraAricaApp.Models.Venta>
+
+@{
+    ViewData["Title"] = "Registro de Ventas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🛒 Registro de Ventas</h2>
+        <a asp-action="Crear" class="btn btn-success">+ Nueva Venta</a>
+    </div>
+
+    <table class="table table-striped table-hover shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+                <th>Vendedor (Usuario)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td>@v.Id</td>
+                    <td>@v.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td><strong>@v.NombreProducto</strong></td>
+                    <td>@v.Cantidad</td>
+                    <td>$@v.Total.ToString("N0")</td>
+                    <td>
+                        <span class="badge bg-info text-dark">👤 @v.NombreUsuario</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

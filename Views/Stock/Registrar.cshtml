@@ -1,0 +1,52 @@
+@model ComercializadoraAricaApp.Models.HistorialStock
+
+@{
+    ViewData["Title"] = "Registrar Movimiento";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>📊 Registrar Movimiento de Stock</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+        </div>
+    }
+
+    <form asp-action="Registrar" method="post" class="card card-body shadow-sm mt-3">
+        <div class="mb-3">
+            <label class="form-label">Seleccionar Producto</label>
+            <select asp-for="IdProducto" class="form-select" required>
+                <option value="">-- Selecciona un producto --</option>
+                @foreach (var prod in (List<ComercializadoraAricaApp.Models.Producto>)ViewBag.Productos)
+                {
+                    <option value="@prod.Id">@prod.Nombre (Stock actual: @prod.Stock)</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo de Movimiento</label>
+            <select asp-for="TipoMovimiento" class="form-select" required>
+                <option value="ENTRADA">📥 ENTRADA (Ingreso de stock)</option>
+                <option value="SALIDA">📤 SALIDA (Ajuste o venta)</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input asp-for="Cantidad" type="number" class="form-control" min="1" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Observación / Nota (Opcional)</label>
+            <input asp-for="Observacion" class="form-control" placeholder="Ej: Recepción de pedido de proveedor" />
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-secondary">Ver Historial</a>
+            <button type="submit" class="btn btn-primary">Guardar Movimiento</button>
+        </div>
+    </form>
+</div>

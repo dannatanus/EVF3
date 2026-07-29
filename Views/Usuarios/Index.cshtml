@@ -1,0 +1,38 @@
+@model IEnumerable<ComercializadoraAricaApp.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>👥 Usuarios del Sistema</h2>
+        <a asp-action="Crear" class="btn btn-success">+ Nuevo Usuario</a>
+    </div>
+
+    <table class="table table-striped table-hover shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Nombre Completo</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td><strong>@u.NombreUsuario</strong></td>
+                    <td>@u.NombreCompleto</td>
+                    <td>
+                        <span class="badge @(u.Rol == "Admin" ? "bg-primary" : "bg-secondary")">
+                            @u.Rol
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

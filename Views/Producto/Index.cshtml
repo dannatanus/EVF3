@@ -1,0 +1,56 @@
+@model IEnumerable<ComercializadoraAricaApp.Models.Producto>
+
+@{
+    ViewData["Title"] = "Gestión de Inventario - Comercializadora Arica S.A.";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>📦 Inventario de Productos</h2>
+        <a asp-action="Crear" class="btn btn-success">+ Nuevo Producto</a>
+    </div>
+
+    <table class="table table-striped table-hover shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td><strong>@item.Nombre</strong></td>
+                        <td><span class="badge bg-info text-dark">@item.NombreCategoria</span></td>
+                        <td>
+                            <span class="badge @(item.Stock > 20 ? "bg-success" : "bg-warning text-dark")">
+                                @item.Stock unids.
+                            </span>
+                        </td>
+                        <td>$@item.Precio.ToString("N0")</td>
+                        <td>
+                            <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Editar</a>
+                            <form asp-action="Eliminar" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar el producto @item.Nombre?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No hay productos registrados en el sistema.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

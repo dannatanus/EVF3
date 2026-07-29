@@ -1,0 +1,39 @@
+@model ComercializadoraAricaApp.Models.Usuario
+
+@{
+    ViewData["Title"] = "Crear Usuario";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h3 class="mb-3">👤 Registrar Nuevo Usuario</h3>
+
+        <form asp-action="Crear" method="post">
+            <div class="mb-3">
+                <label class="form-label">Nombre de Usuario</label>
+                <input asp-for="NombreUsuario" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Nombre Completo</label>
+                <input asp-for="NombreCompleto" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraseña / Clave</label>
+                <input asp-for="Clave" type="password" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Rol</label>
+                <select asp-for="Rol" class="form-select">
+                    <option value="Vendedor">Vendedor</option>
+                    <option value="Admin">Administrador</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Guardar Usuario</button>
+            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+        </form>
+    </div>
+</div>

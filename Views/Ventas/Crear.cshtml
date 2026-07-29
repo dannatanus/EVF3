@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Realizar Venta";
+    var productos = ViewBag.Productos as List<ComercializadoraAricaApp.Models.Producto>;
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h3 class="mb-3">🛒 Registrar Nueva Venta</h3>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger p-2 text-center">@TempData["Error"]</div>
+        }
+
+        <form asp-action="Crear" method="post">
+            <div class="mb-3">
+                <label class="form-label">Producto</label>
+                <select name="idProducto" class="form-select" required>
+                    <option value="">-- Seleccionar Producto --</option>
+                    @if (productos != null)
+                    {
+                        foreach (var p in productos)
+                        {
+                            <option value="@p.Id">@p.Nombre - $@p.Precio.ToString("N0") (Stock: @p.Stock)</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Cantidad a vender</label>
+                <input type="number" name="cantidad" class="form-control" min="1" value="1" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Procesar Venta</button>
+            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+        </form>
+    </div>
+</div>
